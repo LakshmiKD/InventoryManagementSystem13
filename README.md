@@ -1,4 +1,4 @@
-# Inventory Management System
+# Inventory Management System - Student B Version
 
 ## 1. Project Overview
 
