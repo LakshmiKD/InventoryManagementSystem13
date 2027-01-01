@@ -81,7 +81,8 @@ The system helps users maintain product information and monitor available stock 
 
 Collaboration Demonstration:
 Student A - Working on project documentation.
-
+Collaboration Demonstration:
+Student B - Working on project testing documentation.
 
 
 \## 5. Project Structure
