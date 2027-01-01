@@ -9,6 +9,7 @@ public class Main {
 
         ProductManagement pm = new ProductManagement();
         StockManagement sm = new StockManagement();
+        ReportGeneration rg = new ReportGeneration();
 
         int choice;
 
@@ -26,18 +27,23 @@ public class Main {
             choice = sc.nextInt();
 
             switch (choice) {
+
                 case 1:
                     pm.menu(sc);
                     break;
+
                 case 2:
                     sm.menu(sc, pm.getProducts());
                     break;
+
                 case 3:
-                    System.out.println("Report Generation Selected");
+                    rg.menu(sc, pm.getProducts());
                     break;
+
                 case 4:
                     System.out.println("Exiting Application...");
                     break;
+
                 default:
                     System.out.println("Invalid Choice!");
             }
