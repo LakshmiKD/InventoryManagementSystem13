@@ -11,6 +11,7 @@ public class ProductManagement {
     }
 
     public void menu(Scanner sc) {
+
         int choice;
 
         do {
@@ -27,23 +28,29 @@ public class ProductManagement {
                 case 1:
                     addProduct(sc);
                     break;
+
                 case 2:
                     displayProducts();
                     break;
+
                 case 3:
                     updateProduct(sc);
                     break;
+
                 case 4:
                     System.out.println("Returning to Main Menu...");
                     break;
+
                 default:
-                    System.out.println("Invalid Choice!");
+                    System.out.println("Invalid choice!");
             }
 
         } while (choice != 4);
     }
 
+    // Add Product with validation
     public void addProduct(Scanner sc) {
+
         System.out.print("Enter Product ID: ");
         int id = sc.nextInt();
         sc.nextLine();
@@ -57,40 +64,62 @@ public class ProductManagement {
         System.out.print("Enter Quantity: ");
         int quantity = sc.nextInt();
 
-        if (id <= 0 || name.trim().isEmpty()
-                || price < 0 || quantity < 0) {
-            System.out.println("Invalid product details!");
+        if (id <= 0) {
+            System.out.println("Error: Product ID must be positive!");
+            return;
+        }
+
+        if (name.trim().isEmpty()) {
+            System.out.println("Error: Product name cannot be empty!");
+            return;
+        }
+
+        if (price < 0) {
+            System.out.println("Error: Price cannot be negative!");
+            return;
+        }
+
+        if (quantity < 0) {
+            System.out.println("Error: Quantity cannot be negative!");
             return;
         }
 
         for (Product p : products) {
             if (p.getProductId() == id) {
-                System.out.println("Product ID already exists!");
+                System.out.println("Error: Product ID already exists!");
                 return;
             }
         }
 
         products.add(new Product(id, name, price, quantity));
+
         System.out.println("Product Added Successfully!");
     }
 
+    // Display Products
     public void displayProducts() {
+
         if (products.isEmpty()) {
             System.out.println("No Products Available.");
             return;
         }
+
+        System.out.println("\n--- PRODUCT LIST ---");
 
         for (Product product : products) {
             product.displayProduct();
         }
     }
 
+    // Update Product with validation
     public void updateProduct(Scanner sc) {
+
         System.out.print("Enter Product ID to update: ");
         int id = sc.nextInt();
         sc.nextLine();
 
         for (Product product : products) {
+
             if (product.getProductId() == id) {
 
                 System.out.print("Enter New Product Name: ");
@@ -102,9 +131,18 @@ public class ProductManagement {
                 System.out.print("Enter New Quantity: ");
                 int quantity = sc.nextInt();
 
-                if (name.trim().isEmpty()
-                        || price < 0 || quantity < 0) {
-                    System.out.println("Invalid product details!");
+                if (name.trim().isEmpty()) {
+                    System.out.println("Error: Product name cannot be empty!");
+                    return;
+                }
+
+                if (price < 0) {
+                    System.out.println("Error: Price cannot be negative!");
+                    return;
+                }
+
+                if (quantity < 0) {
+                    System.out.println("Error: Quantity cannot be negative!");
                     return;
                 }
 
@@ -117,6 +155,6 @@ public class ProductManagement {
             }
         }
 
-        System.out.println("Product ID Not Found!");
+        System.out.println("Error: Product ID Not Found!");
     }
 }
