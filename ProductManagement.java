@@ -1,8 +1,14 @@
+
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class ProductManagement {
+
     private ArrayList<Product> products = new ArrayList<>();
+
+    public ArrayList<Product> getProducts() {
+        return products;
+    }
 
     public void menu(Scanner sc) {
         int choice;
@@ -21,19 +27,15 @@ public class ProductManagement {
                 case 1:
                     addProduct(sc);
                     break;
-
                 case 2:
                     displayProducts();
                     break;
-
                 case 3:
                     updateProduct(sc);
                     break;
-
                 case 4:
                     System.out.println("Returning to Main Menu...");
                     break;
-
                 default:
                     System.out.println("Invalid Choice!");
             }
@@ -55,9 +57,20 @@ public class ProductManagement {
         System.out.print("Enter Quantity: ");
         int quantity = sc.nextInt();
 
-        Product product = new Product(id, name, price, quantity);
-        products.add(product);
+        if (id <= 0 || name.trim().isEmpty()
+                || price < 0 || quantity < 0) {
+            System.out.println("Invalid product details!");
+            return;
+        }
 
+        for (Product p : products) {
+            if (p.getProductId() == id) {
+                System.out.println("Product ID already exists!");
+                return;
+            }
+        }
+
+        products.add(new Product(id, name, price, quantity));
         System.out.println("Product Added Successfully!");
     }
 
@@ -72,7 +85,6 @@ public class ProductManagement {
         }
     }
 
-    // Update existing product
     public void updateProduct(Scanner sc) {
         System.out.print("Enter Product ID to update: ");
         int id = sc.nextInt();
@@ -90,7 +102,8 @@ public class ProductManagement {
                 System.out.print("Enter New Quantity: ");
                 int quantity = sc.nextInt();
 
-                if (name.trim().isEmpty() || price < 0 || quantity < 0) {
+                if (name.trim().isEmpty()
+                        || price < 0 || quantity < 0) {
                     System.out.println("Invalid product details!");
                     return;
                 }
