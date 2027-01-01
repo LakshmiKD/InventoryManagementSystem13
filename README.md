@@ -1,5 +1,4 @@
-# Inventory Management System - Student B Version
-
+# Inventory Management System
 ## 1. Project Overview
 
 The Inventory Management System is a Java-based application developed to manage product details, stock quantities, purchases, sales, and inventory reports.
