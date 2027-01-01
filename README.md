@@ -79,6 +79,10 @@ The system helps users maintain product information and monitor available stock 
 10\. Validate product details.
 
 
+Collaboration Demonstration:
+Student A - Working on project documentation.
+
+
 
 \## 5. Project Structure
 
