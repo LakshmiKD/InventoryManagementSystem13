@@ -1,9 +1,15 @@
+
 import java.util.Scanner;
 
 public class Main {
+
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
+
+        ProductManagement pm = new ProductManagement();
+        StockManagement sm = new StockManagement();
+
         int choice;
 
         do {
@@ -21,21 +27,17 @@ public class Main {
 
             switch (choice) {
                 case 1:
-                    System.out.println("Product Management Selected");
+                    pm.menu(sc);
                     break;
-
                 case 2:
-                    System.out.println("Stock Management Selected");
+                    sm.menu(sc, pm.getProducts());
                     break;
-
                 case 3:
                     System.out.println("Report Generation Selected");
                     break;
-
                 case 4:
                     System.out.println("Exiting Application...");
                     break;
-
                 default:
                     System.out.println("Invalid Choice!");
             }
