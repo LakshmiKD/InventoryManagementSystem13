@@ -1,3 +1,4 @@
+
 public class Product {
     private int productId;
     private String productName;
@@ -12,6 +13,7 @@ public class Product {
         this.quantity = quantity;
     }
 
+    // Getter methods
     public int getProductId() {
         return productId;
     }
@@ -28,6 +30,20 @@ public class Product {
         return quantity;
     }
 
+    // Setter methods
+    public void setProductName(String productName) {
+        this.productName = productName;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+
+    // Display product details
     public void displayProduct() {
         System.out.println("Product ID: " + productId);
         System.out.println("Product Name: " + productName);
